@@ -1,0 +1,24 @@
+[package]
+name = "drave_notitie"
+version = "1.1.0"
+edition = "2021"
+description = "DraveNotitie - plakbriefje met afvinklijst (Dravenlock, Roger & Claudio)"
+
+[dependencies]
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow"] }
+sys-locale = "0.3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tray-icon = "0.27"
+raw-window-handle = "0.6"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
