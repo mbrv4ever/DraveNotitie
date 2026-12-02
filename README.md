@@ -4,11 +4,17 @@ Een plakbriefje voor je bureaublad, met een lijstje om af te vinken. Rechtsboven
 
 ![DraveNotitie](docs/scherm.jpg)
 
-*Categorie: Tools en kantoor · versie 1.1*
+*Categorie: Tools en kantoor · versie 1.1.1*
+
+## ▶️ Uitlegvideo
+
+[![Bekijk de uitlegvideo](docs/video.jpg)](https://dravenlock.nl/video/DraveNotitie.mp4)
+
+*Klik op het plaatje voor de uitlegvideo (Nederlands, 56 seconden).*
 
 ## ⬇️ Downloaden (Windows, niets installeren)
 
-### [👉 Download DraveNotitie 1.1](https://github.com/mbrv4ever/DraveNotitie/releases/latest)
+### [👉 Download DraveNotitie 1.1.1](https://github.com/mbrv4ever/DraveNotitie/releases/latest)
 
 1. Klik op de link en download het **.zip**-bestand.
 2. Pak het uit: rechtsklik → **Alles uitpakken...**

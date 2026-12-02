@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-const VERSIE: &str = "1.1.0";
+const VERSIE: &str = "1.1.1";
 const PAPIER: Color32 = Color32::from_rgb(250, 240, 170);
 const KOP: Color32 = Color32::from_rgb(236, 214, 110);
 const RAND: Color32 = Color32::from_rgb(200, 180, 90);
@@ -141,7 +141,7 @@ impl App {
 
     fn knop(ui: &mut egui::Ui, tekst: &str, kleur: Color32, breed: f32) -> egui::Response {
         ui.add_sized([breed, 40.0], egui::Button::new(RichText::new(tekst).size(19.0).color(Color32::WHITE).strong())
-            .fill(kleur).corner_radius(CornerRadius::same(8)))
+            .fill(kleur).stroke(Stroke::NONE).corner_radius(CornerRadius::same(8)))
     }
 }
 
@@ -218,7 +218,7 @@ impl eframe::App for App {
                     ui.horizontal(|ui| {
                         ui.label(RichText::new(t("Titel:", "Title:")).size(19.0).color(INKT));
                         let mut tt = self.data.titel.clone().unwrap_or_else(|| t("Te doen", "To do").to_string());
-                        if ui.add(egui::TextEdit::singleline(&mut tt).font(egui::FontId::proportional(19.0)).desired_width(220.0)).changed() {
+                        if ui.add(egui::TextEdit::singleline(&mut tt).text_color(INKT).font(egui::FontId::proportional(19.0)).desired_width(220.0)).changed() {
                             self.data.titel = Some(tt);
                             veranderd = true;
                         }
@@ -255,7 +255,7 @@ impl eframe::App for App {
                     let tekst_rect = egui::Rect::from_min_max(egui::pos2(vak.right() + 14.0, rij.top()), egui::pos2(rij.right() - 46.0, rij.bottom()));
                     if self.bewerk == Some(i) {
                         let mut kind = ui.new_child(egui::UiBuilder::new().max_rect(tekst_rect.shrink2(Vec2::new(0.0, 6.0))));
-                        let te = kind.add(egui::TextEdit::singleline(&mut self.bewerk_tekst).font(egui::FontId::proportional(22.0)).desired_width(tekst_rect.width()));
+                        let te = kind.add(egui::TextEdit::singleline(&mut self.bewerk_tekst).text_color(INKT).font(egui::FontId::proportional(22.0)).desired_width(tekst_rect.width()));
                         te.request_focus();
                         if te.lost_focus() || kind.input(|i| i.key_pressed(egui::Key::Enter)) {
                             let nt = self.bewerk_tekst.trim().to_string();
@@ -292,7 +292,7 @@ impl eframe::App for App {
             ui.add_space(6.0);
             ui.horizontal(|ui| {
                 ui.add_space(14.0);
-                let te = ui.add(egui::TextEdit::singleline(&mut self.nieuw).font(egui::FontId::proportional(21.0))
+                let te = ui.add(egui::TextEdit::singleline(&mut self.nieuw).text_color(INKT).font(egui::FontId::proportional(21.0))
                     .hint_text(t("Nieuw punt...", "New item...")).desired_width(ui.available_width() - 14.0));
                 if self.focus_nieuw { te.request_focus(); self.focus_nieuw = false; }
                 if te.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
@@ -370,7 +370,19 @@ fn main() -> eframe::Result<()> {
         lettertypes(&cc.egui_ctx);
         let _ = CTX.set(cc.egui_ctx.clone());
         maak_tray();
-        cc.egui_ctx.style_mut(|s| { s.visuals = egui::Visuals::light(); s.visuals.extreme_bg_color = Color32::from_rgb(255, 252, 230); });
+        cc.egui_ctx.style_mut(|s| {
+            s.visuals = egui::Visuals::light();
+            s.visuals.extreme_bg_color = Color32::from_rgb(255, 252, 230);
+            // grote, goed zichtbare vinkjes in het menu
+            s.spacing.icon_width = 26.0;
+            s.spacing.icon_width_inner = 16.0;
+            s.visuals.widgets.inactive.bg_fill = Color32::from_rgb(255, 250, 220);
+            s.visuals.widgets.inactive.bg_stroke = Stroke::new(2.5, Color32::from_rgb(90, 80, 40));
+            s.visuals.widgets.inactive.fg_stroke = Stroke::new(3.0, GROEN);
+            s.visuals.widgets.hovered.bg_stroke = Stroke::new(2.5, Color32::from_rgb(90, 80, 40));
+            s.visuals.widgets.hovered.fg_stroke = Stroke::new(3.0, GROEN);
+            s.visuals.widgets.active.fg_stroke = Stroke::new(3.0, GROEN);
+        });
         let geplaatst = data.x.is_some();
         Ok(Box::new(App { hwnd_gezet: false, data, nieuw: String::new(), bewerk: None, bewerk_tekst: String::new(), geplaatst,
             melding: None, menu: false, autostart: autostart_aan(), focus_nieuw: false, laatste_pos: None }))

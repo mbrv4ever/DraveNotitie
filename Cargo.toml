@@ -1,6 +1,6 @@
 [package]
 name = "drave_notitie"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2021"
 description = "DraveNotitie - plakbriefje met afvinklijst (Dravenlock, Roger & Claudio)"
 
